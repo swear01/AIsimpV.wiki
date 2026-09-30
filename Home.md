@@ -8,6 +8,7 @@ AIsimpV 研究如何把 RTL 設計改寫成較小的抽象模型，並用獨立�
 - **效能：**八輪配對量測沒有穩定的 property proof 加速；已知候選的轉換、證書和 property 驗證流程均比直接驗證原設計花更久。[時間報告](https://github.com/swear01/AIsimpV/blob/main/docs/reports/verification_timing.md)
 - **較難的 FIFO：**三個原生 memory 配置有可驗證候選，但總成本沒有大幅下降；部分候選只是把原 property proof 移到 certificate。[搜尋報告](https://github.com/swear01/AIsimpV/blob/main/docs/reports/abstraction_search.md)
 - **自由改寫：**axilxbar 和 PicoRV32 候選展示了設計縮小的構想，也展示了刪掉交易、狀態或 checker 的風險；目前沒有證據把這些候選稱為原設計的正確抽象。[axilxbar](https://github.com/swear01/AIsimpV/blob/main/docs/reports/upstream_axilxbar_pilot.md) · [PicoRV32](https://github.com/swear01/AIsimpV/blob/main/docs/reports/picorv32_pilot.md)
+- **PicoRV32 多數任務：**候選 05 用 JasperGold 在 86 題中有 72 題 bounded assertion pass；8 題 M、6 題 CSR 有反例。這跨過 69 題的數字門檻，但不是行為包含或等價證明。[逐題結果](https://github.com/swear01/AIsimpV/blob/main/experiments/picorv32_majority/jasper_results.md)
 
 ## 怎麼讀
 

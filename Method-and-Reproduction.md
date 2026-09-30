@@ -11,6 +11,10 @@
 
 原生 memory FIFO 搜尋另用 [獨立 protocol](https://github.com/swear01/AIsimpV/blob/main/docs/abstraction_search_protocol.md) 和 synchronous-product adapter，保留上游 assertions 與部分未初始化 memory；它不表示舊 finite-BV frontend 已支援 memory。
 
+## PicoRV32 上游 assertion 重跑
+
+這組 RTL/SVA checker 優先用本機 JasperGold 直接執行，不需要 Yosys 或 Boolector。將 pinned riscv-formal `c992aa61fdfe0846c5ed90324c596202a1c69b76` 產生的 86 個 `.sby` task 指向 `--checks`；腳本取出相同 defines/checker，並以 Jasper 原生 `assume -constant` 保留上游 `rand_const` 的固定選擇值。每題依原設定的檢查拍數做 bounded proof；`PASS` 不是無界證明或行為包含。[完整命令、結果與限制](https://github.com/swear01/AIsimpV/blob/main/experiments/picorv32_majority/jasper_results.md)。
+
 ## 本機重跑核心實驗
 
 需要 Python 3.11+、PATH 上的 Z3 CLI，以及 `uv`。在 repo 根目錄執行：

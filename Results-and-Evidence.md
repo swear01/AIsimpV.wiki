@@ -10,6 +10,7 @@
 | 原生 memory FIFO 搜尋 | 三個配置的 stateless 候選總驗證時間 18.0／23.7／34.6 秒，對照原設計 19.6／28.8／31.7 秒；另一個 21-bit stateful 候選需 36.9 秒 | 三個配置都屬同一 FIFO 家族；快速 abstract proof 可把工作轉移到 certificate，沒有大幅端到端加速 | [搜尋報告](https://github.com/swear01/AIsimpV/blob/main/docs/reports/abstraction_search.md) · [數據 JSON](https://github.com/swear01/AIsimpV/blob/main/docs/reports/data/abstraction_search_results.json) |
 | 上游 axilxbar 三次自由改寫 | 有 property 改寫、固定優先權 grant、read-focused state model；三份候選都通過指定的 frontend 檢查 | 沒有執行 BMC、prove 或行為包含；其中一份刪除原 checker，另一份把 AXI 輸出固定為零 | [報告](https://github.com/swear01/AIsimpV/blob/main/docs/reports/upstream_axilxbar_pilot.md) · [候選對照](https://github.com/swear01/AIsimpV/blob/main/experiments/upstream_axilxbar/index.html) |
 | PicoRV32 上游 ADD property | 第二份 ADD-only 候選在 Z3 變體的上游 checker 約 1 秒 BMC PASS，且 ADD cover 可達 | 候選把來源運算元及結果都回報為零，沒有保留原 CPU 的合法行為；不能把 PASS 當成正確抽象或加速 | [報告](https://github.com/swear01/AIsimpV/blob/main/docs/reports/picorv32_pilot.md) · [候選對照](https://github.com/swear01/AIsimpV/blob/main/experiments/picorv32/index.html) |
+| PicoRV32 多數 assertion 任務 | JasperGold 直接驗證原版 86/86、候選 05 72/86 題 bounded pass；候選 8 題 M 和 6 題 CSR 有反例；62 題通過的非 M 指令 checker 之非 trap cover 可達 | 72/86 超過 69 題門檻，但只是固定拍數的 task pass；沒有行為包含證書，task 也非獨立行為樣本 | [方法與結果](https://github.com/swear01/AIsimpV/blob/main/experiments/picorv32_majority/jasper_results.md) · [逐題 JSON](https://github.com/swear01/AIsimpV/blob/main/experiments/picorv32_majority/jasper_results.json) |
 
 ## 其他仍有用途的紀錄
 
